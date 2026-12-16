@@ -1,0 +1,5 @@
+{
+  "customer": { "name": "Rudo Moyo" },
+  "balance": { "amount": 1240.50, "currency": "USD" },
+  "card": { "brand": "Stanley Visa", "last4": "4417", "expiry": "08/29" }
+}
