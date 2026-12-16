@@ -1,17 +1,25 @@
-# stanley_wiremit
+# Stanley (Flutter practical)
 
-A new Flutter project.
+Flutter app with mocked data (no backend). Run on an Android device:
 
-## Getting Started
+    flutter pub get
+    flutter run
 
-This project is a starting point for a Flutter application.
+## Done
+- Design tokens and light/dark theme (lib/theme/app_theme.dart), Poppins bundled
+- Dashboard: loading skeletons, error state with retry, pull to refresh, hide balance, 1,000 seeded activity items in a lazy list
+- Repository interface with a mock implementation (simulated 1.5s delay), Provider for state
+- Debug switches (bug icon, top right) to force the dashboard to fail
 
-A few resources to get you started if this is your first Flutter project:
+## Not finished
+- Add to wallet flow
+- Identity verification flow
+- Unit tests (the default counter test is outdated)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Assumptions
+- The brief text I received ended mid-way through the typography table, so I added a Caption style (13/18 Regular).
+- Customer name and amounts are invented mock data in assets/data/dashboard.json.
+- Activity items are generated with Random(42), so they are identical on every run.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Accessibility
+Palette contrast checked against WCAG AA (text 4.5:1, borders 3:1) in both themes.
