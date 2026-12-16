@@ -6,7 +6,9 @@ import '../core/formatters.dart';
 import '../data/models.dart';
 import '../debug_flags.dart';
 import '../state/dashboard_controller.dart';
+import '../state/wallet_controller.dart';
 import '../theme/app_theme.dart';
+import 'wallet_screen.dart';
 
 const double _screenPad = 20; // screen padding from the brief
 
@@ -92,6 +94,19 @@ class _DashboardBody extends StatelessWidget {
                 Text('Your card', style: AppText.heading),
                 const SizedBox(height: AppSpacing.sm),
                 _CardTile(card: data.card),
+                                const SizedBox(height: AppSpacing.sm),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                  ),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => WalletScreen(card: data.card),
+                    ),
+                  ),
+                  icon: const Icon(Icons.account_balance_wallet_outlined),
+                  label: Text('Add to ${platformWalletName()}'),
+                ),
                 const SizedBox(height: AppSpacing.lg),
                 Text('Recent activity', style: AppText.heading),
                 const SizedBox(height: AppSpacing.sm),
