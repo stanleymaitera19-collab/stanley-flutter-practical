@@ -1,4 +1,5 @@
 import 'dart:ui' show FontFeature;
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -8,9 +9,10 @@ import '../debug_flags.dart';
 import '../state/dashboard_controller.dart';
 import '../state/wallet_controller.dart';
 import '../theme/app_theme.dart';
+import 'identity_screen.dart';
 import 'wallet_screen.dart';
 
-const double _screenPad = 20; // screen padding from the brief
+const double _screenPad = 20; // assumption: the brief gave no spacing values
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
@@ -72,7 +74,6 @@ class _DashboardBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final data = controller.data!;
-    final c = context.colors;
 
     return RefreshIndicator(
       onRefresh: controller.load,
@@ -91,10 +92,10 @@ class _DashboardBody extends StatelessWidget {
                   onToggle: controller.toggleBalanceHidden,
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                Text('Your card', style: AppText.heading),
+                const Text('Your card', style: AppText.heading),
                 const SizedBox(height: AppSpacing.sm),
                 _CardTile(card: data.card),
-                                const SizedBox(height: AppSpacing.sm),
+                const SizedBox(height: AppSpacing.sm),
                 OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
@@ -107,8 +108,21 @@ class _DashboardBody extends StatelessWidget {
                   icon: const Icon(Icons.account_balance_wallet_outlined),
                   label: Text('Add to ${platformWalletName()}'),
                 ),
+                const SizedBox(height: AppSpacing.sm),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                  ),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const IdentityScreen(),
+                    ),
+                  ),
+                  icon: const Icon(Icons.verified_user_outlined),
+                  label: const Text('Verify your identity'),
+                ),
                 const SizedBox(height: AppSpacing.lg),
-                Text('Recent activity', style: AppText.heading),
+                const Text('Recent activity', style: AppText.heading),
                 const SizedBox(height: AppSpacing.sm),
               ]),
             ),
@@ -390,7 +404,7 @@ class _ErrorView extends StatelessWidget {
           children: [
             Icon(Icons.error_outline, size: 48, color: c.error),
             const SizedBox(height: AppSpacing.md),
-            Text('Could not load', style: AppText.title),
+            const Text('Could not load', style: AppText.title),
             const SizedBox(height: AppSpacing.sm),
             Text(message,
                 textAlign: TextAlign.center,
