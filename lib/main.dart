@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'data/dashboard_repository.dart';
+import 'debug_flags.dart';
+import 'screens/dashboard_screen.dart';
+import 'state/dashboard_controller.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -10,38 +16,22 @@ class StanleyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Stanley',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
-      home: const ThemePreview(),
-    );
-  }
-}
-
-class ThemePreview extends StatelessWidget {
-  const ThemePreview({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Scaffold(
-      appBar: AppBar(title: const Text('Stanley')),
-      body: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Balance',
-                style: AppText.body.copyWith(color: c.textSecondary)),
-            const Text('USD 1,240.50', style: AppText.display),
-            const SizedBox(height: AppSpacing.lg),
-            FilledButton(
-                onPressed: () {}, child: const Text('Add to wallet')),
-          ],
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => DebugFlags()),
+        ChangeNotifierProvider(
+          create: (ctx) => DashboardController(
+            MockDashboardRepository(ctx.read<DebugFlags>()),
+          ),
         ),
+      ],
+      child: MaterialApp(
+        title: 'Stanley',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        themeMode: ThemeMode.system,
+        home: const DashboardScreen(),
       ),
     );
   }
